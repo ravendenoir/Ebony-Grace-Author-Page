@@ -172,6 +172,29 @@ h1.book-title{
   font-size:10px; letter-spacing:.1em; color:#6A7F93;
 }
 
+/* gate */
+#gate{
+  position:fixed; inset:0; z-index:200; background:var(--bg);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:40px 24px;
+}
+#gate.hidden{ display:none; }
+#gate-mono{ width:92px; height:auto; border-radius:50%; margin-bottom:26px; }
+#gate h1{
+  font-family:'Playfair Display',serif; font-weight:400;
+  font-size:clamp(24px,4vw,34px); margin:0 0 12px; color:var(--silver);
+}
+#gate p{
+  font-family:'Cormorant Garamond',serif; font-size:19px; line-height:1.6;
+  color:var(--silver-d); max-width:38ch; margin:0 0 28px;
+}
+.gate-btn{
+  display:inline-block; text-decoration:none; background:var(--green); color:#0A1A06;
+  font-family:'Montserrat',sans-serif; font-weight:600; font-size:12px;
+  letter-spacing:.16em; text-transform:uppercase; padding:15px 32px; border-radius:2px;
+}
+.gate-btn:hover{ background:#9FD652; }
+
 @media (max-width:700px){
   #book{ height:600px; }
   #book-prose{ padding:18px 16px 12px; }
@@ -183,6 +206,14 @@ h1.book-title{
 </style>
 </head>
 <body>
+
+<!-- GATE: no valid token = locked screen -->
+<div id="gate">
+  <img id="gate-mono" src="ebony-grace-monogram.png" alt="">
+  <h1>This page is private.</h1>
+  <p>This first-chapter read is for Ebony Grace newsletter subscribers only.</p>
+  <a class="gate-btn" href="https://askli-forms.netlify.app/f/ebonygrace-newsletter">Join the newsletter &amp; read it free</a>
+</div>
 
 <header class="site-hdr">
   <div class="brand" id="hdr-brand">Ebony <em>Grace</em></div>
@@ -365,11 +396,33 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'ArrowRight') changePage(1);
 });
 
+// ─── TOKEN GATE ──────────────────────────────────────────────────────────────
+// The only route to this page is the redirect after submitting the newsletter
+// form in Askli, which appends ?access=<token>. Without it, the chapter is
+// hidden behind the lock screen.
+const VALID_TOKEN = 'ebony-tg-2026';
+const GATED = ['.site-hdr', '.hero', '.page-content', '#reader-wrap', '.cta'];
+
+function checkAccess(){
+  const token = new URLSearchParams(window.location.search).get('access');
+  const ok = token === VALID_TOKEN;
+  document.getElementById('gate').classList.toggle('hidden', ok);
+  for(const sel of GATED){
+    const el = document.querySelector(sel);
+    if(el) el.style.display = ok ? '' : 'none';
+  }
+  return ok;
+}
+
+const unlocked = checkAccess();
+
 applyConfig();
-document.fonts.ready.then(function(){
-  pages = buildPages();
-  renderPage();
-});
+if(unlocked){
+  document.fonts.ready.then(function(){
+    pages = buildPages();
+    renderPage();
+  });
+}
 
 let rt;
 window.addEventListener('resize', function(){
