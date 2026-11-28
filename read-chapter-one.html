@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read Chapter One &middot; Ebony Grace</title>
+<meta name="description" content="Read the first chapter free, then preorder.">
+<link rel="icon" href="ebony-grace-monogram.png">
+<meta property="og:title" content="The Gentleman &middot; Read Chapter One">
+<meta property="og:description" content="Some things get better with age. Read the first chapter free, then preorder.">
+<meta property="og:image" content="the-gentleman-cover.jpg">
+<meta property="og:type" content="book">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#061726; --bg2:#0B2238; --bg3:#102E4A;
+  --blue:#1E5AA8; --blue-l:#6FA3E0; --blue-d:#13365F;
+  --green:#8DC63F; --green-d:#5E8F1F;
+  --silver:#E8EEF5; --silver-d:#A8B8C8;
+  --book-bg:#FBFAF6; --book-text:#161616; --book-mid:#4a4a4a;
+  --book-rule:#1E5AA840;
+  --fs:18px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--silver);
+  font-family:'Montserrat',sans-serif; font-weight:300;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+
+/* header */
+.site-hdr{
+  position:sticky; top:0; z-index:50;
+  background:rgba(6,23,38,.96); backdrop-filter:blur(8px);
+  border-bottom:1px solid #1E5AA840;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 18px; gap:12px;
+}
+.site-hdr .brand{
+  font-family:'Playfair Display',serif; font-weight:500;
+  font-size:14px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--silver); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.site-hdr .brand em{ font-style:normal; color:var(--green); }
+.fs-ctl{ display:flex; align-items:center; gap:6px; flex:none; }
+.fs-ctl button{
+  background:transparent; border:1px solid var(--blue); color:var(--blue-l);
+  font-family:'Montserrat',sans-serif; font-size:12px; font-weight:500;
+  width:30px; height:30px; border-radius:2px; cursor:pointer;
+}
+.fs-ctl button:hover{ background:var(--blue-d); color:var(--silver); }
+
+/* hero */
+.hero{ width:100%; display:block; }
+.hero img{ width:100%; height:auto; display:block; }
+
+.page-content{ max-width:880px; margin:0 auto; padding:30px 16px 0; text-align:center; }
+.cover{
+  width:min(300px,68vw); height:auto; display:block; margin:0 auto 24px;
+  box-shadow:0 10px 44px #000a, 0 0 0 1px #ffffff14;
+}
+.series{
+  font-family:'Montserrat',sans-serif; font-size:9.5px; font-weight:400;
+  letter-spacing:.3em; text-transform:uppercase; color:var(--silver-d);
+  margin-bottom:8px;
+}
+.kicker{
+  font-size:10px; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--green); font-weight:500; margin-bottom:14px;
+}
+h1.book-title{
+  font-family:'Playfair Display',serif; font-weight:400;
+  font-size:clamp(28px,5vw,46px); letter-spacing:.04em; text-transform:uppercase;
+  margin:0 0 10px; color:var(--silver); line-height:1.15;
+}
+.tagline{
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:clamp(17px,2.4vw,22px); color:var(--blue-l);
+  margin:0 auto 18px; max-width:40ch; line-height:1.5;
+}
+.rule{
+  height:1px; width:min(420px,80%); margin:0 auto 20px;
+  background:linear-gradient(90deg,transparent,var(--blue),var(--green),var(--blue),transparent);
+}
+.warn{
+  border:1px solid var(--blue); border-radius:3px;
+  max-width:560px; margin:0 auto 26px; padding:11px 16px;
+  font-size:10.5px; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--silver-d); line-height:1.7;
+}
+.warn b{ color:var(--green); font-weight:500; }
+
+/* reader */
+#reader-wrap{
+  display:flex; align-items:center; justify-content:center; gap:4px;
+  padding:0 10px 34px; max-width:880px; margin:0 auto;
+}
+.nav-btn{
+  background:none; border:none; color:var(--blue-l);
+  font-size:28px; line-height:1; padding:0 10px; cursor:pointer; flex:none;
+}
+.nav-btn:disabled{ opacity:.15; cursor:default; }
+#book{
+  width:100%; max-width:640px; background:var(--book-bg);
+  height:660px; display:flex; flex-direction:column; overflow:hidden;
+  box-shadow:0 4px 40px #0008, 0 0 0 1px #00000018;
+}
+.book-hdr,.book-ftr{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:11px 28px; flex:none; color:var(--book-mid);
+}
+.book-hdr{ border-bottom:1px solid var(--book-rule); }
+.book-ftr{ border-top:1px solid var(--book-rule); }
+.book-hdr .bh-l{ font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:.2em; text-transform:uppercase; }
+.book-hdr .bh-r{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; }
+.book-ftr div{ font-family:'Montserrat',sans-serif; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; }
+#book-prose{
+  flex:1; padding:16px 28px 12px; overflow-y:auto; overflow-x:hidden;
+  font-family:'Cormorant Garamond',serif; font-size:var(--fs);
+  line-height:1.7; color:var(--book-text); text-align:left;
+}
+#book-prose::-webkit-scrollbar{ width:4px; }
+#book-prose::-webkit-scrollbar-track{ background:transparent; }
+#book-prose::-webkit-scrollbar-thumb{ background:var(--green-d); border-radius:2px; }
+#book-prose p{ margin:0 0 .65em; text-indent:2em; }
+#book-prose p.no-indent{ text-indent:0; }
+#book-prose p.drop-cap{ text-indent:0; }
+#book-prose p.drop-cap::first-letter{
+  font-size:4.6em; font-weight:600; float:left; line-height:.78;
+  margin:4px 8px -2px 0; color:var(--blue);
+  font-family:'Playfair Display',serif;
+}
+.scene-break{
+  display:block; text-align:center; font-family:'Cormorant Garamond',serif;
+  color:#1E5AA880; font-size:18px; letter-spacing:.5em; margin:24px 0;
+}
+
+/* preorder */
+.cta{ background:var(--bg2); border-top:1px solid #1E5AA840; padding:46px 20px 40px; text-align:center; }
+.cta h2{
+  font-family:'Playfair Display',serif; font-weight:400;
+  font-size:clamp(24px,4vw,34px); margin:0 0 8px; color:var(--silver);
+}
+.cta .sub{
+  font-size:10px; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--green); font-weight:500; margin-bottom:16px;
+}
+.cta p.blurb{
+  font-family:'Cormorant Garamond',serif; font-size:19px; line-height:1.65;
+  color:var(--silver-d); max-width:46ch; margin:0 auto 26px;
+}
+.btn{
+  display:inline-block; text-decoration:none;
+  background:var(--green); color:#0A1A06;
+  font-family:'Montserrat',sans-serif; font-weight:600;
+  font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+  padding:15px 38px; border-radius:2px;
+}
+.btn:hover{ background:#9FD652; }
+.release{
+  margin-top:16px; font-size:10.5px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--silver-d);
+}
+.mono{ width:72px; height:auto; margin:0 auto 20px; display:block; border-radius:50%; }
+.copyright{
+  margin-top:30px; padding-top:20px; border-top:1px solid #1E5AA830;
+  font-size:10px; letter-spacing:.1em; color:#6A7F93;
+}
+
+@media (max-width:700px){
+  #book{ height:600px; }
+  #book-prose{ padding:18px 16px 12px; }
+  .book-hdr,.book-ftr{ padding:10px 14px; }
+  .nav-btn{ padding:0 6px; font-size:20px; }
+  .page-content{ padding:18px 10px 0; }
+  #reader-wrap{ padding:0 4px 28px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-hdr">
+  <div class="brand" id="hdr-brand">Ebony <em>Grace</em></div>
+  <div class="fs-ctl">
+    <button onclick="changeFontSize(-1)" aria-label="Smaller text">A&minus;</button>
+    <button onclick="changeFontSize(1)" aria-label="Larger text">A+</button>
+  </div>
+</header>
+
+<div class="hero"><img src="ebony-grace-banner.jpg" alt="Ebony Grace, Author"></div>
+
+<div class="page-content">
+  <img class="cover" src="the-gentleman-cover.jpg" alt="The Gentleman, by Ebony Grace">
+  <div class="kicker">Read the first chapter free</div>
+  <div class="series" id="t-series"></div>
+  <h1 class="book-title" id="t-title"></h1>
+  <p class="tagline" id="t-tagline"></p>
+  <div class="rule"></div>
+  <div class="warn"><b>&#9888; Content note.</b><br><span id="t-warn"></span></div>
+</div>
+
+<div id="reader-wrap">
+  <button class="nav-btn" id="btn-prev" onclick="changePage(-1)" disabled>&#8592;</button>
+  <div id="book">
+    <div class="book-hdr">
+      <span class="bh-l" id="bh-chapter"></span>
+      <span class="bh-r" id="bh-author">Ebony Grace</span>
+    </div>
+    <div id="book-prose"></div>
+    <div class="book-ftr">
+      <div id="page-indicator">1 of 1</div>
+      <div id="pages-read-counter">Pages read this session: 1</div>
+    </div>
+  </div>
+  <button class="nav-btn" id="btn-next" onclick="changePage(1)">&#8594;</button>
+</div>
+
+<section class="cta">
+  <img class="mono" src="ebony-grace-monogram.png" alt="">
+  <h2>She said yes to seven o&rsquo;clock.</h2>
+  <div class="sub">The rest of the story is waiting</div>
+  <p class="blurb">Ryan has a house that&rsquo;s cool again, a dinner she agreed to, and three hours before she&rsquo;s on call. What happens between seven and ten is where this one really starts.</p>
+  <a class="btn" id="cta-btn" href="#" target="_blank" rel="noopener">Preorder on Amazon</a>
+  <div class="release" id="t-release"></div>
+  <div class="copyright">&copy; 2026 Ebony Grace &middot; All rights reserved.</div>
+</section>
+
+<script>
+const BOOK = {
+  title:     'The Gentleman',
+  series:    'Perfect Streets \u00b7 Ravenbrook Estates',
+  tagline:   'Some things get better with age.',
+  chapter:   'Chapter 1: Eighty-Nine Degrees',
+  pov:       'Ryan',
+  preorder:  'https://www.amazon.com/dp/B0HG489RTX',
+  release:   'June 4, 2027',
+  warning:   'A 50+ Black romance between consenting adults. Explicit sexual content, mature language, and emotional intensity. For mature readers 18+ only.'
+};
+
+const STORY = [{"t": "p", "s": "The baby comes out face up at 4:52 in the afternoon, which makes him the third thing today that didn’t read the chart."}, {"t": "p", "s": "He’s eight pounds and change, furious about it, and he has a full head of hair that his mother is going to spend the next eighteen years taking credit for. I hand him to the nurse, and the room does what a delivery room does when it’s over and nobody died. Everybody talks at once. The father cries. The mother asks if he has all his fingers, and I tell her yes, ten, I counted, because I always count."}, {"t": "p", "s": "“Dr. Ellison.” The father has both hands on my shoulder like I’m a pastor. “Thank you. Thank you so much.”"}, {"t": "p", "s": "“You did the hard part,” I tell him. “You held her hand and didn’t faint.”"}, {"t": "p", "s": "“I almost fainted.”"}, {"t": "p", "s": "“Almost doesn’t count in here.”"}, {"t": "p", "s": "I strip my gloves at the door and drop them in the bin. Behind me the mother is laughing and crying at the same time, which is the correct response, and my resident is grinning at the floor because she’s twenty-nine and this was her first face-up delivery that didn’t end in a C-section. She held the head exactly where I told her. She didn’t rush. I’ll tell her so tomorrow, when she can hear it."}, {"t": "p", "s": "Today I need to chart, change and get the hell out of this building."}, {"t": "p", "s": "Fourteen hours. I came in at three this morning for a woman whose water broke in a Kroger parking lot, and the day hasn’t let up since. At seven I turned a breech baby from the outside with my hands on his mother’s belly, slow and steady, while she squeezed her sister’s wrist white and called me a motherfucker in English and then again in Spanish. At eleven I didn’t like how a big baby was coming down in a small mother, so I had the team set up for a shoulder dystocia before anybody asked me why. When the head delivered and the chin pulled back tight against her, we were already in position. McRoberts, pressure above the pubic bone, and he was out. He’s in the nursery right now, yelling. Nobody will ever know how close it was except me and a charge nurse named Trudy, who looked at me across the bed afterward and said, “How’d you know?”"}, {"t": "p", "s": "I didn’t have an answer that would sound sane, so I told her the truth. “Twenty-four years.”"}, {"t": "p", "s": "At Halston Memorial, twenty-four years is a long time to be any one thing. When I came here as a fellow, there were exactly two Black doctors on staff in the whole building, and one of them was the man I married. Now there are dozens, and I trained a third of the ones in obstetrics, and when a new resident walks into the unit and sees a Black woman with silver at her temples running the board, she stands up a little straighter. I’ve watched it happen. I make sure they know they can sit back down."}, {"t": "p", "s": "The locker room on four is empty. I peel off the scrubs, and my skin is damp everywhere the paper gown touched. It’s August in Indianapolis, which means the hospital air conditioning works twice as hard and loses anyway. I put on my own clothes: linen pants, a sleeveless top, the flat sandals I keep in the locker for nights when I can’t stand to feel a shoe. I look in the mirror only long enough to see what the day has done to my hair. My twist-out is frizzing at the edges and has gone full humidity at the crown. My mother is going to look at it Saturday and say, “Baby, what happened,” and I’m going to say, “Labor and delivery happened, Mama,” and she’s going to tell me to sit down in the chair so she can fix it, and I’m going to tell her it’s my job to do her hair, not the other way around. We’ve had this conversation every Saturday for three years. Neither of us is tired of it yet."}, {"t": "p", "s": "Tonya catches me at the elevator."}, {"t": "p", "s": "“You look like shit,” she says."}, {"t": "p", "s": "“Thank you, Dr. Hairston.”"}, {"t": "p", "s": "“I mean it with love.” Tonya’s in her surgical cap with the cartoon cats on it, the one she wears to annoy the cardiothoracic surgeons. She’s an anesthesiologist, five feet even, and she’s put more grown men to sleep than every bartender in this city combined. “I heard you had the room set up for a dystocia before it happened.”"}, {"t": "p", "s": "“Trudy’s got a big damn mouth.”"}, {"t": "p", "s": "“Trudy’s got a crush on you.” Tonya presses the down button for me, because she can see I’m not going to lift my arm one more time than I have to. “You coming to Sheryl’s thing Saturday?”"}, {"t": "p", "s": "“Brunch?”"}, {"t": "p", "s": "“Brunch. Bottomless. She’s got some new man she wants to complain about.”"}, {"t": "p", "s": "“She just told us about a new man two weeks ago.”"}, {"t": "p", "s": "“That was a different new man. Keep up.” The elevator opens. Tonya puts a hand on my back, light, the way she does when she knows I’ve been on my feet too long. “Go home. Take a bath. Don’t answer your phone.”"}, {"t": "p", "s": "“I’m on call tomorrow night.”"}, {"t": "p", "s": "“Then don’t answer it tonight.” She steps back. “And Ryan.”"}, {"t": "p", "s": "“What?”"}, {"t": "p", "s": "“Fourth floor’s having a party in the conference room. Somebody got some kind of award.” She makes a face. “In case you were thinking about going that way to the parking garage.”"}, {"t": "p", "s": "I don’t ask who got the award. I know whose name would be on it, and I know whose wife would be standing next to him holding a cupcake. Cardiology is on the fourth floor. My ex-husband has been on the fourth floor for twenty-two years, and for the last two I’ve taken the north stairs."}, {"t": "p", "s": "“Thank you,” I tell her."}, {"t": "p", "s": "“Mm-hm.”"}, {"t": "p", "s": "The doors close. I lean my head back against the wall of the elevator and let it carry me down."}, {"t": "break"}, {"t": "p", "s": "The parking garage is a hundred degrees. My car has been sitting on level three since before sunrise, and when I open the door the air inside is hotter than the garage. I start the engine, put the air on high, and stand outside with the door open for a full minute while it blows, because I’m fifty-six years old and I’ve earned the right to not get into a hot car."}, {"t": "p", "s": "My phone says it’s ninety-six degrees. At five-forty in the afternoon."}, {"t": "p", "s": "The drive north takes twenty-five minutes. I take Michigan Road because I like it better than the highway, and because at this hour the highway is people who hate their lives at seventy miles an hour. I play nothing. After fourteen hours of monitors beeping and women screaming and residents asking questions, I want the quiet more than I want music."}, {"t": "p", "s": "Ravenbrook Estates sits behind a stone wall and a long, landscaped entrance boulevard with flowers in it that somebody waters every morning at five. There’s a guard station at the front, a little brick house with a window, and on weekday evenings it’s Mr. Mayhew, who was a city cop for thirty years and calls me Doc. He leans out of the window when I pull up. He doesn’t have to. He knows my car."}, {"t": "p", "s": "“Hot enough for you, Doc?”"}, {"t": "p", "s": "“Too hot for me, Mr. Mayhew.”"}, {"t": "p", "s": "“They’re saying a hundred tomorrow.” He shakes his head. “You get home and stay inside.”"}, {"t": "p", "s": "“That’s the plan.”"}, {"t": "p", "s": "The gate arm lifts. I wave and drive through."}, {"t": "p", "s": "I bought the house in The Oaks nineteen years ago, with Maurice, back when we were still pretending. When we divorced, I kept it. I kept it because I paid half of it, and then more than half of it, and because I’d planted every single one of the hydrangeas along the front walk with my own hands on a Saturday in May when he was supposedly at a conference in Atlanta. I found out later what kind of conference it was. The hydrangeas came in beautiful that year anyway."}, {"t": "p", "s": "Willow Bend curves down a slight hill past big brick houses with big lawns and the kind of mailboxes that cost more than a car payment. My neighbors are surgeons and lawyers and a man who owns three car dealerships and wants everybody to know it. The house next to mine is a retired couple named Brannigan who mean well and have a goldendoodle named Gatsby that barks at my car every single time I come home. Five years, and he still doesn’t recognize it."}, {"t": "p", "s": "He barks now. I wave at him. He keeps barking."}, {"t": "p", "s": "I pull into my garage, kill the engine, and sit in the car for one breath. Then I go inside, and my own kitchen is hotter than the garage was."}, {"t": "p", "s": "It’s wrong immediately. My house is never hot. My house is set at sixty-eight degrees year-round because I spent thirty years with a man who said sixty-eight was too cold and kept turning it up to seventy-four, and the first thing I did after the divorce was set it back down and put a lock code on it. The kitchen is stuffy. The air doesn’t move. I set my bag on the island, and I stand still and listen, and what I hear is nothing."}, {"t": "p", "s": "No hum. No air in the vents."}, {"t": "p", "s": "The thermostat in the hall says it’s eighty-nine degrees inside, and the screen says COOLING in that cheerful blue, which is a goddamn lie."}, {"t": "p", "s": "“No,” I tell it. “Oh, hell no.”"}, {"t": "p", "s": "I walk out the back door to the side of the house, where the condenser sits on its slab behind the boxwoods. It’s silent. I put my hand flat on top of the metal grate and pull it back fast, because the unit is baking and it’s not doing a single thing about it. The fan on top isn’t turning. I can hear something inside it ticking, a dry little click every few seconds, trying to start and failing."}, {"t": "p", "s": "I know almost nothing about air conditioners. I know a great deal about things that try to start and fail."}, {"t": "p", "s": "Back inside, the kitchen has gotten hotter in the four minutes I was gone, which isn’t possible but feels true. I pull open the drawer by the refrigerator where I keep the takeout menus and the warranty paperwork and every magnet that has ever come in the mail. There’s a green and white one from a company called Dorsey Home Services. The HOA newsletter recommended them last fall, and Gatsby’s owners used them when their water heater went. The magnet says 24/7 EMERGENCY SERVICE. I’m going to find out whether that’s true."}, {"t": "p", "s": "I call the number. A woman answers on the second ring."}, {"t": "p", "s": "“Dorsey Home Services, this is Velda.”"}, {"t": "p", "s": "“Hi, Velda. My air conditioner just died and it’s eighty-nine degrees in my house.”"}, {"t": "p", "s": "“Oh, baby, I’m so sorry.” She sounds like she means it. She also sounds like she’s said it forty times today. “Let me get your address.”"}, {"t": "p", "s": "I give it to her. Willow Bend Drive, Ravenbrook Estates. I can hear her typing."}, {"t": "p", "s": "“Okay,” she says. “Okay. Ma’am, I’m going to be honest with you, because I’d want somebody to be honest with me. Every tech we have is out on a call right now. We’ve got a backlog from yesterday, and with this heat wave everybody’s unit is quitting at the same time. The earliest I can get somebody to you is tomorrow afternoon. Between one and four.”"}, {"t": "p", "s": "“Tomorrow afternoon.”"}, {"t": "p", "s": "“I’m so sorry.”"}, {"t": "p", "s": "I close my eyes. Tomorrow afternoon I’m sleeping, because tomorrow night I’m on call. I do the math on a night in this house with no air. I’m not going to sleep. I’m going to lie on top of the sheets and sweat through them and think about every decision I’ve ever made."}, {"t": "p", "s": "“Is there a cancellation list?” I ask. “Anything?”"}, {"t": "p", "s": "“I’ll put you on it. If anything opens up tonight, you’ll be the first call.” Typing. “And ma’am, if it gets too hot in there, don’t be proud. Go stay somewhere. We’ve had two people go to the hospital this week.”"}, {"t": "p", "s": "“I am the hospital,” I tell her, and she laughs, because she doesn’t know I mean it."}, {"t": "p", "s": "I hang up and stand in my kitchen and consider my options. I could go to my mother’s. My mother would be thrilled. My mother would also make up the guest bed with the sheets she’s had since 1987, ask me twelve questions about whether I’m eating, and wake me up at six with coffee and a news segment about a woman in Ohio who married a tree. I love my mother more than anything in this world. I’m not driving across town tonight to sleep under her roof."}, {"t": "p", "s": "I could go to Desmond’s. My son has a condo downtown with a guest room and central air and a refrigerator full of sparkling water and nothing else. He’d let me in and then text me every hour to ask if I’m okay. He’s thirty-two and he’s a lawyer and he still thinks I’m going to break."}, {"t": "p", "s": "I could check into a hotel. That’s what a sensible woman does."}, {"t": "p", "s": "I pour a glass of water, stand in front of the open freezer, and think about it."}, {"t": "p", "s": "My phone rings while I’m still standing there. It’s a number I don’t know, an Indianapolis area code, and normally I’d let it go, but I’m a woman with no air conditioning and very few principles left."}, {"t": "p", "s": "“Hello?”"}, {"t": "p", "s": "“Is this Ryan Ellison?”"}, {"t": "p", "s": "It’s a man’s voice, deep, unhurried, a little gravel at the bottom of it. Not a telemarketer. Telemarketers don’t take their time."}, {"t": "p", "s": "“Who’s asking?”"}, {"t": "p", "s": "“This is Malcolm Dorsey. Dorsey Home Services.” There’s road noise behind him, a truck engine, a turn signal clicking. “Velda just put your call on the board. You’re on Willow Bend?”"}, {"t": "p", "s": "“I am.”"}, {"t": "p", "s": "“I’m on my way home, and I’m about ten minutes from you. If you want, I’ll swing by and take a look.”"}, {"t": "p", "s": "I stand up straight in front of the freezer."}, {"t": "p", "s": "“Tonight?”"}, {"t": "p", "s": "“Tonight. Unless you’d rather wait for one to four tomorrow.”"}, {"t": "p", "s": "“No,” I say, fast. “No. Tonight is good. Tonight is great.”"}, {"t": "p", "s": "“All right then.” He sounds like he might be smiling. “Ten minutes. I’ll be in a white truck with my name on the side, so you’ll know it’s me and not some fool.”"}, {"t": "p", "s": "“I’ll be the woman standing in front of her freezer.”"}, {"t": "p", "s": "He laughs. It’s a real laugh, low and short, the kind a man makes when he isn’t expecting to."}, {"t": "p", "s": "“Hold on,” he says. “Help’s coming.”"}, {"t": "p", "s": "The line goes dead. I look at the phone for a second, then I close the freezer and go upstairs to put on a bra."}, {"t": "break"}, {"t": "p", "s": "Nine minutes later, a white pickup truck turns onto Willow Bend and slows in front of my house. DORSEY HOME SERVICES, in green letters along the side, and a phone number, and under it, smaller, in script: Family Owned. The truck backs into my driveway with the kind of care men take when they’ve backed a lot of trucks into a lot of driveways and never once hit a mailbox. Gatsby loses his mind next door."}, {"t": "p", "s": "I open the front door before he can ring the bell."}, {"t": "p", "s": "He’s tall. That’s the first thing. He gets out of the truck, and he keeps getting out, and by the time he’s standing in my driveway he’s taller than any man I’ve had on my porch in years. Six-four. Maybe six-five. Broad through the shoulders and the chest, the kind of build you get from carrying things for forty years, not from a gym. He’s wearing a gray work shirt with the company name stitched over the pocket, sleeves rolled to the elbow, and work pants, and boots. His beard is gray and kept close, neat along the jaw, and his hair is cut close, tight salt-and-pepper curls going white at the temples. His skin is a deep brown, darker than mine, and the late sun is on it."}, {"t": "p", "s": "He has a pair of reading glasses hooked in his shirt pocket. He has a tool bag in one hand. He doesn’t have a ring on his left hand, and there’s no pale line where one used to be."}, {"t": "p", "s": "I notice that last part because I notice everything. It’s a professional hazard. I’m going to tell myself that’s all it is."}, {"t": "p", "s": "He looks up at me in the doorway, and for a second he doesn’t say anything. He just looks. The look is slow and polite, and it lands on my face and stays there."}, {"t": "p", "s": "“Ms. Ellison,” he says."}, {"t": "p", "s": "“Doctor,” I tell him, because I’ve earned it. “But Ryan’s fine.”"}, {"t": "p", "s": "“Doctor.” He nods. “I’m Malcolm. You said your house is how hot?”"}, {"t": "p", "s": "“Eighty-nine when I got home. It’s worse now.”"}, {"t": "p", "s": "“And the outside unit’s on the side?”"}, {"t": "p", "s": "“Behind the boxwoods. The fan isn’t spinning. There’s a clicking sound.”"}, {"t": "p", "s": "He raises his eyebrows, just slightly. “You went and looked.”"}, {"t": "p", "s": "“I went and looked.”"}, {"t": "p", "s": "“Most folks don’t.” He shifts his bag to the other hand. “Most folks call me and say it’s broke and they don’t know what’s wrong with it, and then they tell me I’m not allowed to charge them for figuring it out.”"}, {"t": "p", "s": "“I’m not most folks,” I say, and then I want to take it back, because it sounds like a line. He doesn’t treat it like one. He just nods again."}, {"t": "p", "s": "“I can see that.”"}, {"t": "p", "s": "He walks around the side of the house without being shown, which tells me he’s already looked at the layout from the street. I follow him. I’m not going to stand in the doorway and wait to be told what’s wrong with my own house."}, {"t": "p", "s": "The condenser is still clicking. He sets the bag down, crouches next to the unit, and listens with his head tilted. It’s quick. Maybe ten seconds."}, {"t": "p", "s": "“Hear that?” he says."}, {"t": "p", "s": "“The click.”"}, {"t": "p", "s": "“That’s your compressor trying to start, and it can’t, because it’s not getting the kick it needs. And your fan’s not moving at all.” He gets up and walks to the disconnect box on the wall of the house and pulls the handle, killing the power to the unit. Then he goes back and takes the side panel off with a nut driver in about four turns. Inside it’s a mess of wires and copper and a couple of metal cylinders. He points with the driver. “See that one? Top of it’s supposed to be flat.”"}, {"t": "p", "s": "I bend to look. The cylinder he’s pointing at has a top that’s swollen up, bulging like a can that’s gone bad."}, {"t": "p", "s": "“It’s not flat,” I say."}, {"t": "p", "s": "“It’s not flat. That’s your capacitor. It’s the part that gives the motors a jolt to get them going. It’s been cooking out here in this heat, and it finally quit.” He reaches past it and gives the fan blade on top a push with one finger. It moves maybe an inch and stops, grinding. “And that’s your fan motor. Bearings are shot. Probably been going for a while and you didn’t hear it, and then when the capacitor started dying, the motor had to work harder, and it seized.”"}, {"t": "p", "s": "“So two things broke.”"}, {"t": "p", "s": "“One thing broke and took the other one with it.” He looks up at me. “Happens a lot.”"}, {"t": "p", "s": "I don’t say anything to that, because I’m thinking about thirty years of marriage and he’s talking about an air conditioner, and I’m not going to be that woman."}, {"t": "p", "s": "“Can you fix it tonight?”"}, {"t": "p", "s": "“I’ve got a capacitor on the truck. I’ve got a motor that’ll fit this unit, too, because I’m a man who keeps parts on his truck.” He stands up and wipes his hands on a rag from his back pocket. “Capacitor, motor, labor, and the after-hours fee, which I’ll be honest with you, I’m going to waive, because I was driving by anyway. Four hundred eighty dollars. Takes me about an hour.”"}, {"t": "p", "s": "He says it straight, without the little dance contractors do where they suck air through their teeth and tell you it’s going to be complicated. Maurice used to hire men who did that dance, and then he’d pay them whatever they asked and tell me afterward how well he’d negotiated."}, {"t": "p", "s": "“Do it,” I tell him."}, {"t": "p", "s": "“Yes, ma’am.”"}, {"t": "p", "s": "He goes back to the truck. I go inside and get two bottles of water out of the refrigerator, which is the only cold thing left in the house. When I come back out he’s laid out a canvas tarp on my grass and is setting a new motor on it, still in the box, and a new capacitor next to it, and his tools in a row. Neat. Everything where he can find it without looking."}, {"t": "p", "s": "I hold out a water. He looks at it, then at me."}, {"t": "p", "s": "“Thank you,” he says, and he means that too. He drinks half of it standing there and sets the rest on the slab. “You don’t have to stay out here in the heat.”"}, {"t": "p", "s": "“It’s ninety-one degrees in my kitchen,” I say. “This is the same, with a breeze.”"}, {"t": "p", "s": "He laughs that short laugh again."}, {"t": "p", "s": "I sit down on the low brick wall that edges the garden bed and watch him work, because I want to. That’s the truth of it. I like watching someone who knows exactly what they’re doing. I’ve spent my whole adult life in rooms full of people who think they know what they’re doing, and the ones who really do have a stillness to them. They don’t fidget. They don’t narrate. They put their hands where their hands need to go."}, {"t": "p", "s": "He has that stillness. Before he touches a single wire, he puts the probes of a meter on the wires coming into the unit and waits until it reads zero. Then he clips a little tool with two leads and a resistor between them across the capacitor’s terminals and holds it there for a few seconds. When he takes it off, he puts the meter on the terminals themselves and waits until it reads zero before he lets his fingers near them."}, {"t": "p", "s": "“Bleeding it off,” he says, without looking up. “Even dead, they can hold a charge that’ll knock you on your ass.”"}, {"t": "p", "s": "“Good to know.”"}, {"t": "p", "s": "“Most important thing my daddy ever taught me. Treat everything like it’s live until you prove it isn’t.” He pulls the wires off one terminal at a time and sets the old capacitor on the tarp, careful, away from the new one. “Saved my life a few times.”"}, {"t": "p", "s": "“Your father was in the trade?”"}, {"t": "p", "s": "“Forty-one years. Started this company out of his garage on the east side, with a van and a ladder and a toolbox he built himself. I was supposed to go do something else.” He pulls the fan motor out by its bracket, slow, working it free of the shroud. “I went to Morehouse for two years. Wanted to be an engineer.”"}, {"t": "p", "s": "“What happened?”"}, {"t": "p", "s": "“He had a stroke.” He sets the motor down on the tarp. “My mama called me, said, he can’t lift his right arm, he’s got thirty customers waiting, and you’re the only one who knows where everything is. So I came home. Told myself it was for a semester.”"}, {"t": "p", "s": "“And it wasn’t.”"}, {"t": "p", "s": "“It was thirty-six years.” He looks up at me. He says it plain. Whatever it cost him, he paid it a long time ago. “I don’t regret it. I’m good at this. And I like being the person somebody calls when it’s ninety-six degrees and their mama’s oxygen machine is running off the same breaker as their air.”"}, {"t": "p", "s": "“Do you get a lot of those?”"}, {"t": "p", "s": "“More than you’d think.” He goes back to work. “What about you? You’re a doctor.”"}, {"t": "p", "s": "“I am.”"}, {"t": "p", "s": "“What kind?”"}, {"t": "p", "s": "“Obstetrics.”"}, {"t": "p", "s": "He pauses, his hands on the new motor. “You deliver babies.”"}, {"t": "p", "s": "“I deliver babies.”"}, {"t": "p", "s": "“Hm.” He thinks about that. “That’s a hell of a thing to do for a living.”"}, {"t": "p", "s": "“So is this.”"}, {"t": "p", "s": "“No, ma’am. This is fans and wires. You’ve got a whole other person coming out of a person.” He shakes his head, threading the motor’s wires through the shroud. “My ex-wife had three. I was there for all of them. I don’t know how anybody does that more than once.”"}, {"t": "p", "s": "“You’d be surprised how many people do it more than once.”"}, {"t": "p", "s": "“How many have you done?”"}, {"t": "p", "s": "“I stopped counting at ten thousand.”"}, {"t": "p", "s": "He stops completely and looks at me."}, {"t": "p", "s": "“Ten thousand?”"}, {"t": "p", "s": "“Give or take.” I take a drink of my water. “I delivered one at four fifty-two this afternoon. He came out face up, which isn’t how they’re supposed to come out, and he was mad about it, and he has more hair than his daddy.”"}, {"t": "p", "s": "Malcolm laughs, a real one this time, head back. Gatsby barks at it from the next yard."}, {"t": "p", "s": "“I don’t doubt that,” he says. “So you’ve been working all day.”"}, {"t": "p", "s": "“Since three this morning.”"}, {"t": "p", "s": "“Three in the morning.” He frowns at the motor, not at me. “And you came home to this.”"}, {"t": "p", "s": "“I came home to this.”"}, {"t": "p", "s": "“Well.” He bolts the new motor to its bracket, quick, three bolts, and tightens them with a ratchet he doesn’t have to look for. “We’ll fix it. Then you can get some sleep.”"}, {"t": "break"}, {"t": "p", "s": "It takes him fifty-two minutes. I know because I check the time when he starts and the time when he finishes, and because it’s a habit, and because I like the number. He talks while he works, but not too much. He asks me how long I’ve lived in Ravenbrook, and I tell him nineteen years, and he whistles."}, {"t": "p", "s": "“You were here before the guard house.”"}, {"t": "p", "s": "“I was here when it was a sign and a flower bed.”"}, {"t": "p", "s": "“And now we’ve got Mayhew with a window and a stool.” He grins. “He calls me Big Man. Every time. Never says my name once.”"}, {"t": "p", "s": "“He calls me Doc.”"}, {"t": "p", "s": "“Well, you’re a doc.” He plugs a wire into the new capacitor. “I’m not big, I just got tall.”"}, {"t": "p", "s": "I look at him crouched in my grass, six feet five inches of man folded down on his heels, his forearms flexing every time he turns the driver."}, {"t": "p", "s": "“You’re big,” I say."}, {"t": "p", "s": "He doesn’t look up. But he smiles."}, {"t": "p", "s": "“You live here?” I ask him. “In Ravenbrook?”"}, {"t": "p", "s": "“I’m in The Pines.” He nods across the neighborhood, east, toward the smaller streets by The Commons. “Pinecrest Lane. Bought it a little over a year ago.”"}, {"t": "p", "s": "“The Pines with the HOA?”"}, {"t": "p", "s": "“The Pines with the HOA.” He winces when he says it. “I got a forty-one-page packet when I moved in. You know they’ve got rules about how high your grass can be? I’ve been mowing grass for fifty years, and some lady on a board wants to tell me three and a half inches.”"}, {"t": "p", "s": "“Is it three and a half inches?”"}, {"t": "p", "s": "“It’s three and a half inches. I measured.” He shakes his head. “My brother says I’ve gone soft, living in a place with a guard house. I told him at least the guard knows my truck.”"}, {"t": "p", "s": "“Where’d you live before?”"}, {"t": "p", "s": "“In the house I raised my boys in. Out east, off Sixty-Second.” He pauses, and for the first time he chooses his words. “Kept it after the divorce, because I didn’t want them to lose the house too. Then the youngest finished school and moved into his own place, and I was rattling around in four bedrooms by myself, cooking dinner for one and eating it standing at the counter. So I sold it and came up here. Smaller house. Smaller yard. I like it.”"}, {"t": "p", "s": "“How long have you been divorced?”"}, {"t": "p", "s": "“Eleven years.” He doesn’t look up. “You?”"}, {"t": "p", "s": "“Two.”"}, {"t": "p", "s": "“Hm.” He considers that. “That’s not long.”"}, {"t": "p", "s": "“It’s long enough.”"}, {"t": "p", "s": "“Was it a good divorce?”"}, {"t": "p", "s": "I think about that, because nobody has ever asked me that question in that way. People ask if I’m okay. People ask if I’m seeing anyone. Nobody asks if it was a good divorce, as if you could do one well or badly."}, {"t": "p", "s": "“I kept the house,” I tell him. “He kept the girlfriend. Then he married her eight months later, so I guess she was more than a girlfriend. I’d say we both got what we wanted.”"}, {"t": "p", "s": "Malcolm sets down his driver. He looks at me for a long beat, steady, and I can see him taking it in."}, {"t": "p", "s": "“You got the better end,” he says finally."}, {"t": "p", "s": "“I know.” It’s out before I can stop it."}, {"t": "p", "s": "He grins. “Yeah. You do.”"}, {"t": "p", "s": "He picks the driver back up. I sit on my wall and drink my water, and I realize I’m not tired anymore. That’s a lie. I’m exhausted. I just can’t feel it right now."}, {"t": "p", "s": "When he’s done, he puts the side panel back on and screws it down. He flips the disconnect back on and goes inside past me to the thermostat in my hall, and I follow him. He taps the screen, sets it to sixty-eight, and stands there."}, {"t": "p", "s": "For three seconds nothing happens. Then, outside, the unit kicks on. I hear the compressor come up with a deep, low hum, and the new fan starting to spin, and then a breath of air comes out of the vent over my head. It’s cool, and then it’s cold, and I close my eyes. I can’t help it."}, {"t": "p", "s": "“There you go,” he says quietly."}, {"t": "p", "s": "I open my eyes, and he’s looking at me again. That same slow look."}, {"t": "p", "s": "“How long until it’s comfortable?”"}, {"t": "p", "s": "“Your house is big, and it’s been cooking all day. Give it two hours. It’ll be sixty-eight by the time you’re ready for bed.” He pulls a folded invoice out of his pocket, already filled out, and hands it to me with a pen. “Read it before you sign it. I don’t want you to think I snuck anything in.”"}, {"t": "p", "s": "I read it. Capacitor, motor, labor. $480. A line at the bottom that says AFTER HOURS FEE, and next to it, in his handwriting, WAIVED, with his initials. MD."}, {"t": "p", "s": "I sign it, and I go get my card. He runs it on a little reader that plugs into his phone, and then he goes back outside and collects his tools, rolls up the tarp, and puts everything back in the truck exactly where it came from. I watch him do it from the porch."}, {"t": "p", "s": "He holds up the old capacitor before he puts it in the truck."}, {"t": "p", "s": "“You want this?”"}, {"t": "p", "s": "“Why would I want that?”"}, {"t": "p", "s": "“Some people like to see the part that failed.” He turns it over in his big hand, the swollen top catching the sunset. “I keep ’em. Got a whole shelf in my garage.”"}, {"t": "p", "s": "“You keep broken capacitors.”"}, {"t": "p", "s": "“I keep the ones that quit.” He sets it in a bin in the bed of the truck, separate from his trash. “Reminds me what gives out first, so I can check it before it does.”"}, {"t": "p", "s": "He closes the tailgate. He walks back up my front walk, past my hydrangeas, and stops at the bottom of the porch steps, so that we’re nearly eye to eye, me on the top step and him on the grass. It’s the only way that’s ever going to happen with this man, and I think he did it on purpose."}, {"t": "p", "s": "“Ryan,” he says."}, {"t": "p", "s": "It’s the first time he’s said my first name. It sounds different in his voice than it does in anybody else’s. Slower."}, {"t": "p", "s": "“Malcolm.”"}, {"t": "p", "s": "“I’m going to say something, and then I’m going to get in my truck, and you’re going to go inside where it’s cool. And if what I say is out of line, you just tell me so, and I’ll still come back the next time this thing gives you trouble. You won’t ever have to call somebody else on my account.”"}, {"t": "p", "s": "I fold my arms. Not because I’m closed. Because I want to see where he’s going."}, {"t": "p", "s": "“Go ahead.”"}, {"t": "p", "s": "“I’d like to take you to dinner tomorrow night.” He says it plain, no smile, no lean, his hands loose at his sides. “Seven o’clock. Somewhere with good food and air conditioning that works.”"}, {"t": "p", "s": "The cicadas are going in the trees. Gatsby has finally stopped barking. Somewhere down the street, a sprinkler ticks on."}, {"t": "p", "s": "I look at this man in my yard. Fifty-something, gray beard, salt-and-pepper curls, work boots, a company he took over at twenty-three when his father couldn’t lift his arm. He drove past his own house to come fix mine. He told me the price straight. He bled off a dead capacitor before he touched it because his daddy told him to treat everything like it’s live."}, {"t": "p", "s": "I think about every man who has asked me to dinner in the last two years. The radiologist who talked about his boat for an hour and a half. The pastor’s brother who asked how much I made before the appetizers came. The anesthesiologist from Methodist who turned out to be married. I said yes to all of them, because I was trying, and I went home after every one and took off my makeup and felt nothing."}, {"t": "p", "s": "I don’t feel nothing now."}, {"t": "p", "s": "“I’m on call tomorrow night,” I tell him."}, {"t": "p", "s": "His face doesn’t change. “Then another night.”"}, {"t": "p", "s": "“I’m on call tomorrow night,” I say again, “starting at eleven. So if you want to take me to dinner at seven, you’ll have to feed me fast and get me home by ten.”"}, {"t": "p", "s": "It takes him a second. Then the smile starts, slow, from somewhere under the beard."}, {"t": "p", "s": "“I can feed you fast.”"}, {"t": "p", "s": "“Good food,” I say. “Not fast food.”"}, {"t": "p", "s": "“I know the difference, Doctor.”"}, {"t": "p", "s": "“Then yes.”"}, {"t": "p", "s": "He nods once. “I’ll pick you up at seven.”"}, {"t": "p", "s": "“I’ll be here.”"}, {"t": "p", "s": "He stays at the bottom of the steps with his hands at his sides. He looks at me one more time, that slow look, and then he turns around and walks back to his truck and gets in."}, {"t": "p", "s": "He waits in the driveway until I go inside and close the door."}, {"t": "p", "s": "I watch him through the side window. He sits there with the engine running for a few seconds, and he doesn’t look at his phone or the house or anything. He just sits. Then he puts it in gear and pulls out onto Willow Bend, and Gatsby barks one more time for good measure, and the white truck goes up the hill toward the boulevard and turns left, toward The Pines, and it’s gone."}, {"t": "break"}, {"t": "p", "s": "The house cools slowly. He was right about that. By nine it’s seventy-four, and by ten it’s seventy, and I can feel it settling into the walls, the deep cold coming back into the rooms one at a time."}, {"t": "p", "s": "I take a long shower. I do my hair in the bathroom mirror, two-strand twists with a little shea butter, enough to hold until Saturday, when my mother will undo every one of them and redo them her way and tell me mine were fine. I eat a bowl of cereal standing at the kitchen island, which is a thing I’d yell at a patient for, and I drink a glass of wine, which is another one."}, {"t": "p", "s": "Then I get into bed with the ceiling fan going and the air conditioning humming and the sheets cold against my skin, and I lie there in the dark."}, {"t": "p", "s": "I’m not asleep at eleven. I’m not asleep at midnight."}, {"t": "p", "s": "My phone lights up on the nightstand at 12:14. It’s the group chat. Sheryl has named it THE COMMITTEE and won’t let anybody change it."}, {"t": "p", "s": "Sheryl: are we still on for Saturday or are yall gonna flake"}, {"t": "p", "s": "Tonya: I’m on. Ryan’s on. I told her."}, {"t": "p", "s": "Sheryl: Ryan you up?"}, {"t": "p", "s": "I look at the ceiling for a while. Then I pick up the phone."}, {"t": "p", "s": "Me: My AC died tonight."}, {"t": "p", "s": "Sheryl: OH NO"}, {"t": "p", "s": "Sheryl: do you need to come stay here"}, {"t": "p", "s": "Me: It’s fixed."}, {"t": "p", "s": "Tonya: that was fast. who’d you get??"}, {"t": "p", "s": "I type it twice before I let it go."}, {"t": "p", "s": "Me: The owner of the company came himself. On his way home."}, {"t": "p", "s": "There’s a pause. The three dots appear and disappear twice."}, {"t": "p", "s": "Sheryl: describe him"}, {"t": "p", "s": "Me: Go the hell to sleep, Sheryl."}, {"t": "p", "s": "Sheryl: RYAN GAINES ELLISON DESCRIBE THE AC MAN"}, {"t": "p", "s": "Tonya: oh she’s not sleeping because of the AC man"}, {"t": "p", "s": "Me: I’m not sleeping because I worked fourteen hours and my body doesn’t know what time it is."}, {"t": "p", "s": "Tonya: mm-hm"}, {"t": "p", "s": "Sheryl: did he ask you out"}, {"t": "p", "s": "I put the phone face down on the nightstand. It buzzes twice more. I don’t turn it over."}, {"t": "p", "s": "Above me, the air comes out of the vent cold and steady, and the new fan turns in the dark on the side of my house, doing exactly what it was put there to do."}, {"t": "p", "s": "I’m still awake when the phone buzzes a third time, and this time it’s not the group chat. It’s a number I’ve saved, two hours ago, under a name with no last name."}, {"t": "p", "s": "Malcolm: You said you’d be here at 7. Making sure your air is too."}, {"t": "p", "s": "Me: It’s 69 degrees."}, {"t": "p", "s": "Malcolm: Good. Go to sleep, Doctor."}, {"t": "p", "s": "I don’t, for a long time. But I stop trying to."}];
+
+let pages = [];
+let currentPage = 0;
+let pagesRead = 1;
+let maxReached = 0;
+let fontSize = 18;
+
+function applyConfig(){
+  document.getElementById('t-series').textContent   = BOOK.series;
+  document.getElementById('t-title').textContent    = BOOK.title;
+  document.getElementById('t-tagline').textContent  = BOOK.tagline;
+  document.getElementById('t-warn').textContent     = BOOK.warning;
+  document.getElementById('bh-chapter').textContent = BOOK.chapter + ' \u00b7 ' + BOOK.pov;
+  document.getElementById('t-release').textContent  = 'Releases ' + BOOK.release;
+  document.getElementById('cta-btn').href           = BOOK.preorder;
+  document.getElementById('hdr-brand').innerHTML    = BOOK.title + ' <em>&middot; Ebony Grace</em>';
+  document.title = BOOK.title + ' \u00b7 Read Chapter One';
+}
+
+function buildPages(){
+  const proseEl = document.getElementById('book-prose');
+  const proseH = proseEl.clientHeight;
+
+  const sandbox = document.createElement('div');
+  const cs = getComputedStyle(proseEl);
+  sandbox.style.cssText = [
+    'position:fixed','visibility:hidden','pointer-events:none','z-index:-1',
+    'top:0','left:0',
+    'width:' + proseEl.clientWidth + 'px',
+    'font-family:' + cs.fontFamily,
+    'font-size:' + cs.fontSize,
+    'line-height:' + cs.lineHeight,
+    'padding:0','overflow:visible'
+  ].join(';');
+  document.body.appendChild(sandbox);
+
+  const pGap = Math.round(fontSize * 0.65);
+  const result = [];
+  let cur = [];
+  let curH = 0;
+
+  for(let i = 0; i < STORY.length; i++){
+    const item = STORY[i];
+    let el;
+    if(item.t === 'break'){
+      el = document.createElement('span');
+      el.style.cssText = 'display:block;text-align:center;font-size:18px;letter-spacing:.5em;margin:24px 0;';
+      el.textContent = '* * *';
+    } else {
+      el = document.createElement('p');
+      el.style.cssText = 'margin-bottom:' + pGap + 'px;text-indent:' + (cur.length === 0 ? '0' : '2em') + ';';
+      el.textContent = item.s;
+    }
+    sandbox.appendChild(el);
+    const elH = el.offsetHeight + (item.t === 'break' ? 0 : pGap);
+    sandbox.removeChild(el);
+
+    if(curH + elH > proseH && cur.length > 0){
+      result.push(cur);
+      cur = [];
+      curH = 0;
+    }
+    cur.push(item);
+    curH += elH;
+  }
+  if(cur.length) result.push(cur);
+  document.body.removeChild(sandbox);
+  return result;
+}
+
+function renderPage(){
+  const prose = document.getElementById('book-prose');
+  prose.innerHTML = '';
+  const pg = pages[currentPage];
+  let firstOnPage = true;
+  for(const item of pg){
+    if(item.t === 'break'){
+      const el = document.createElement('span');
+      el.className = 'scene-break';
+      el.textContent = '* * *';
+      prose.appendChild(el);
+      firstOnPage = true;
+    } else {
+      const el = document.createElement('p');
+      const isVeryFirst = currentPage === 0 && firstOnPage;
+      if(isVeryFirst) el.className = 'drop-cap';
+      else if(firstOnPage) el.className = 'no-indent';
+      el.textContent = item.s;
+      prose.appendChild(el);
+      firstOnPage = false;
+    }
+  }
+  prose.scrollTop = 0;
+  document.getElementById('page-indicator').textContent = (currentPage+1) + ' of ' + pages.length;
+  document.getElementById('pages-read-counter').textContent = 'Pages read this session: ' + pagesRead;
+  document.getElementById('btn-prev').disabled = currentPage === 0;
+  document.getElementById('btn-next').disabled = currentPage === pages.length - 1;
+}
+
+function changePage(dir){
+  const next = currentPage + dir;
+  if(next < 0 || next >= pages.length) return;
+  currentPage = next;
+  if(currentPage > maxReached){ maxReached = currentPage; pagesRead = maxReached + 1; }
+  renderPage();
+  document.getElementById('reader-wrap').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function changeFontSize(dir){
+  fontSize = Math.max(14, Math.min(24, fontSize + dir));
+  document.documentElement.style.setProperty('--fs', fontSize + 'px');
+  const keep = currentPage;
+  pages = buildPages();
+  currentPage = Math.min(keep, pages.length - 1);
+  renderPage();
+}
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'ArrowLeft') changePage(-1);
+  if(e.key === 'ArrowRight') changePage(1);
+});
+
+applyConfig();
+document.fonts.ready.then(function(){
+  pages = buildPages();
+  renderPage();
+});
+
+let rt;
+window.addEventListener('resize', function(){
+  clearTimeout(rt);
+  rt = setTimeout(function(){
+    const keep = currentPage;
+    pages = buildPages();
+    currentPage = Math.min(keep, pages.length - 1);
+    renderPage();
+  }, 250);
+});
+</script>
+</body>
+</html>
