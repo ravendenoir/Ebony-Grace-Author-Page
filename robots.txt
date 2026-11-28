@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /read-chapter-one.html
