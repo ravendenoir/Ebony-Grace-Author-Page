@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books by Ebony Grace | Contemporary Black Romance After Fifty</title>
+<meta name="description" content="Every book by Ebony Grace: contemporary Black romance about love, desire and relationships after fifty, with release dates.">
+<link rel="canonical" href="https://ebonygraceauthor.com/books/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ebony Grace">
+<meta property="og:title" content="Books by Ebony Grace | Contemporary Black Romance After Fifty">
+<meta property="og:description" content="Every book by Ebony Grace: contemporary Black romance about love, desire and relationships after fifty, with release dates.">
+<meta property="og:url" content="https://ebonygraceauthor.com/books/">
+<meta property="og:image" content="https://ebonygraceauthor.com/images/the-gentleman.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Books by Ebony Grace","url":"https://ebonygraceauthor.com/books/","author":{"@type":"Person","name":"Ebony Grace","url":"https://ebonygraceauthor.com/","description":"Author of contemporary Black romance celebrating love after fifty.","jobTitle":"Author"},"mainEntity":{"@type":"ItemList","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://ebonygraceauthor.com/books/the-gentleman/","name":"The Gentleman"}]}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="wordmark" href="/">Ebony Grace</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-wrap" aria-label="Menu">&#9776;</button>
+    <div class="nav-wrap" id="nav-wrap">
+      <nav class="site-nav" aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/books/" aria-current="page">Books</a></li><li><a href="/#about">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/#newsletter">Newsletter</a></li><li><a href="/#connect">Contact</a></li></ul></nav>
+      <a class="nav-cta" href="/#newsletter">Join Grown &amp; Grace</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="page">
+  <p class="crumbs"><a href="/">Home</a> / Books</p>
+  <h1>Books by Ebony Grace</h1>
+  <p class="lede">Contemporary Black romance about grown people who know exactly what they want.</p>
+  <div class="cards" style="margin-top:34px"><a class="card" href="/books/the-gentleman/"><img src="/images/thumbs/the-gentleman.jpg" alt="The Gentleman by Ebony Grace, book cover" loading="lazy" width="400" height="640"><span class="pill">Coming Jun 4, 2027</span><span class="t">The Gentleman</span><span class="m">Ravenbrook's Perfect Streets, Book 2</span></a></div>
+</div>
+</main>
+<footer>
+  <img class="foot-logo" src="/assets/logo.png" alt="">
+  <p class="foot-brand">Ebony Grace</p>
+  <p class="foot-tag">Contemporary Black romance. Grown love. Extraordinary happily ever afters.</p>
+  <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="/books/">Books</a><a href="/#about">About</a><a href="/#newsletter">Grown &amp; Grace</a><a href="/#connect">Contact</a><a href="/privacy.html">Privacy Policy</a></nav>
+  <p class="foot-copy">&copy; <span id="yr">2026</span> Ebony Grace. All rights reserved.</p>
+</footer><script>
+(function () {
+  // Netlify function on Ebony's own project. Nothing here routes through
+  // Raven's or Regina's sites.
+  var SUBSCRIBE_URL = 'https://ebony-grace.netlify.app/.netlify/functions/subscribe';
+  var READER_URL = '/read-chapter-one.html?access=ebony-tg-2026';
+
+  var yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  // ── mobile nav ──
+  var toggle = document.querySelector('.nav-toggle');
+  var wrap = document.getElementById('nav-wrap');
+  if (toggle && wrap) {
+    toggle.addEventListener('click', function () {
+      var open = wrap.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    wrap.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        wrap.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // ── newsletter ──
+  var form = document.getElementById('newsletter-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = document.getElementById('subscribe-btn');
+      var err = document.getElementById('newsletter-error');
+      var note = document.getElementById('newsletter-note');
+      var ok = document.getElementById('newsletter-success');
+      var link = document.getElementById('reader-link');
+      var email = (form.email.value || '').trim();
+
+      err.hidden = true;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        err.textContent = 'That email address does not look right. Mind checking it?';
+        err.hidden = false;
+        form.email.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      var label = btn.textContent;
+      btn.textContent = 'Sending…';
+
+      fetch(SUBSCRIBE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, name: (form.name.value || '').trim() })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        if (link) link.href = READER_URL;
+        form.style.display = 'none';
+        if (note) note.style.display = 'none';
+        var sub = document.querySelector('.news-sub');
+        if (sub) sub.style.display = 'none';
+        ok.classList.add('show');
+        ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = label;
+        err.textContent = 'That did not go through. Try again in a moment, or email grownandgrace@ebonygraceauthor.com.';
+        err.hidden = false;
+      });
+    });
+  }
+
+  // ── smooth scroll for in-page links ──
+  document.querySelectorAll('a[href^="/#"], a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var hash = a.getAttribute('href').replace(/^\//, '');
+      if (hash.length < 2) return;
+      var target = document.querySelector(hash);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', hash);
+    });
+  });
+})();
+</script>
+<script>(function(){var els=document.querySelectorAll('.cd[data-release]');if(!els.length)return;function p(n){return n<10?'0'+n:''+n}function u(n,l){return '<span class="cd-u"><b>'+n+'</b><i>'+l+'</i></span>'}function tick(){els.forEach(function(el){var d=new Date(el.dataset.release).getTime()-Date.now();if(d<=0){el.innerHTML='<span class="cd-now">Available now!</span>';return}el.innerHTML=u(Math.floor(d/864e5),'days')+u(p(Math.floor(d%864e5/36e5)),'hrs')+u(p(Math.floor(d%36e5/6e4)),'min')+u(p(Math.floor(d%6e4/1e3)),'sec')})}tick();setInterval(tick,1000)})();</script>
+</body>
+</html>

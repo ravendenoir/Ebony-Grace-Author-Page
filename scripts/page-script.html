@@ -1,0 +1,86 @@
+<script>
+(function () {
+  // Netlify function on Ebony's own project. Nothing here routes through
+  // Raven's or Regina's sites.
+  var SUBSCRIBE_URL = 'https://ebony-grace.netlify.app/.netlify/functions/subscribe';
+  var READER_URL = '/read-chapter-one.html?access=ebony-tg-2026';
+
+  var yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  // ── mobile nav ──
+  var toggle = document.querySelector('.nav-toggle');
+  var wrap = document.getElementById('nav-wrap');
+  if (toggle && wrap) {
+    toggle.addEventListener('click', function () {
+      var open = wrap.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    wrap.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        wrap.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // ── newsletter ──
+  var form = document.getElementById('newsletter-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = document.getElementById('subscribe-btn');
+      var err = document.getElementById('newsletter-error');
+      var note = document.getElementById('newsletter-note');
+      var ok = document.getElementById('newsletter-success');
+      var link = document.getElementById('reader-link');
+      var email = (form.email.value || '').trim();
+
+      err.hidden = true;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        err.textContent = 'That email address does not look right. Mind checking it?';
+        err.hidden = false;
+        form.email.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      var label = btn.textContent;
+      btn.textContent = 'Sending…';
+
+      fetch(SUBSCRIBE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, name: (form.name.value || '').trim() })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        if (link) link.href = READER_URL;
+        form.style.display = 'none';
+        if (note) note.style.display = 'none';
+        var sub = document.querySelector('.news-sub');
+        if (sub) sub.style.display = 'none';
+        ok.classList.add('show');
+        ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = label;
+        err.textContent = 'That did not go through. Try again in a moment, or email grownandgrace@ebonygraceauthor.com.';
+        err.hidden = false;
+      });
+    });
+  }
+
+  // ── smooth scroll for in-page links ──
+  document.querySelectorAll('a[href^="/#"], a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var hash = a.getAttribute('href').replace(/^\//, '');
+      if (hash.length < 2) return;
+      var target = document.querySelector(hash);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', hash);
+    });
+  });
+})();
+</script>

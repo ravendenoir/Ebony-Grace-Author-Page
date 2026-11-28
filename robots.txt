@@ -1,2 +1,5 @@
 User-agent: *
+Allow: /
 Disallow: /read-chapter-one.html
+
+Sitemap: https://ebonygraceauthor.com/sitemap.xml

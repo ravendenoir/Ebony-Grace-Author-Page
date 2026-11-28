@@ -1,0 +1,11 @@
+{
+  "_about": "Book descriptions for Ebony Grace's public site. Edit here, not in the admin console. Keys under \"books\" are the book ids from data.json. Nothing in this file is private: it ships to the live site, so working titles never go here.",
+  "books": {
+    "the-gentleman": {
+      "tagline": "Some things get better with age.",
+      "teaser": "Ryan Ellison delivers babies for a living and hasn't let a man past her front door in two years. Then her air conditioner dies in an August heat wave, and the man who owns the company comes out himself.",
+      "blurb": "Ryan Ellison delivers babies for a living and hasn't let a man past her front door in two years. Then her air conditioner dies in an August heat wave, and the man who owns the company comes out himself.\nShe said yes to seven o'clock.\nRyan has a house that's cool again, a dinner she agreed to, and three hours before she's on call. What happens between seven and ten is where this one really starts.",
+      "contentNote": "A 50+ Black romance featuring consenting adults, open-door intimacy, mature language and emotional intensity. Intended for readers eighteen and older."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Netlify settings for Ebony Grace's own project.
+#
+# The website itself is served by GitHub Pages at ebonygraceauthor.com. This
+# project exists only to run the newsletter function, so nothing visitor-facing
+# is published here.
+#
+# Every admin publish or Blog Desk post is followed seconds later by an
+# automatic rebuild commit (GitHub Action "Build Ebony's site"). Publishing the
+# first commit is wasted work, so Netlify only deploys when the function or this
+# config actually changed. (Exit 0 = skip this deploy, 1 = publish.)
+[build]
+  publish = "."
+  functions = "netlify/functions"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify netlify.toml"

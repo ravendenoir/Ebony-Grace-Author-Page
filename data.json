@@ -1,0 +1,41 @@
+{
+  "_about": "Ebony Grace site data. The admin console publishes this file; the GitHub Action rebuilds the pages from it. Nothing private belongs in here: it is served publicly. Unannounced working titles stay out of this file entirely.",
+  "profile": {
+    "name": "Ebony Grace",
+    "tagline": "Contemporary Black romance. Grown love. Extraordinary happily ever afters.",
+    "contactEmail": "grownandgrace@ebonygraceauthor.com",
+    "photoUrl": "",
+    "bio": "Ebony Grace writes contemporary Black romance celebrating love, desire and intimacy after fifty.\n\nHer stories center on accomplished Black women and men who have lived, loved, made mistakes and built lives of their own. They have careers, families, opinions, appetites and absolutely no intention of apologizing for what they want.\n\nEbony believes growing older never makes someone less deserving of passion, pleasure or an extraordinary love story. Her novels explore mature relationships with warmth, humor, emotional depth and unapologetic sensuality.\n\nHer debut novel, The Gentleman, arrives June 4, 2027."
+  },
+  "socials": {
+    "amazon": "",
+    "goodreads": "",
+    "facebook": "",
+    "instagram": "",
+    "tiktok": ""
+  },
+  "copy": {
+    "heroHeadline": "Some things get better with age.",
+    "heroSupport": "Passionate love stories for grown folks who know what they want. Celebrating Black love, desire and the extraordinary possibilities of romance after fifty.",
+    "statement": "We're grown enough to know what we want and gracious enough to enjoy every moment of getting it.",
+    "comingSoonIntro": "There are more stories to tell, more hearts to discover, and more reasons to believe the good part is just beginning.",
+    "contentNote": "A 50+ Black romance featuring consenting adults, open-door intimacy, mature language and emotional intensity. Intended for readers eighteen and older."
+  },
+  "catalog": [
+    {
+      "id": "the-gentleman",
+      "title": "The Gentleman",
+      "series": "Ravenbrook's Perfect Streets",
+      "seriesOrder": 2,
+      "genre": "A 50+ Black Romance",
+      "publishDate": "2027-06-04",
+      "coverUrl": "/images/the-gentleman.jpg",
+      "amazonUrl": "https://www.amazon.com/dp/B0HG489RTX",
+      "isFeatured": true
+    }
+  ],
+  "comingSoon": [
+    { "when": "September 2027", "what": "A new Ebony Grace romance" },
+    { "when": "December 2027", "what": "A new Ebony Grace romance" }
+  ]
+}
