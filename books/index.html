@@ -110,6 +110,9 @@
         if (sub) sub.style.display = 'none';
         ok.classList.add('show');
         ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Straight into Chapter One. The button in the success box is only a
+        // fallback for a browser that blocks the redirect.
+        window.location.href = READER_URL;
       }).catch(function () {
         btn.disabled = false;
         btn.textContent = label;
